@@ -17,6 +17,7 @@ const memberSchema = new mongoose.Schema(
       type: String,
       trim: true,
       sparse: true, // allows null/undefined but still enforces uniqueness when present
+      unique: true,
     },
     faculty: {
       type: String,
@@ -63,6 +64,5 @@ const memberSchema = new mongoose.Schema(
 
 // Unique indexes
 memberSchema.index({ email: 1 }, { unique: true });
-memberSchema.index({ matricNumber: 1 }, { unique: true, sparse: true });
 
 module.exports = mongoose.model('Member', memberSchema);
