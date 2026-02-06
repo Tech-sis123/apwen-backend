@@ -9,7 +9,7 @@ const app = express();
 
 // Middleware
 app.use(express.json({ limit: '10mb' }));
-app.use(cors()); // ← in production: cors({ origin: 'https://apwenunilag.vercel.app' })
+app.use(cors({ origin: '*' })); // Allow all origins
 
 // Models
 const Member = require('./models/Member');
